@@ -1,39 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
-import profile from '../data/profile.json';
-import work from '../data/work.json';
-import expertise from '../data/expertise.json';
-import experience from '../data/experience.json';
-const nav = [{href:'#about',label:'About'},{href:'#work',label:'Work'},{href:'#expertise',label:'Expertise'},{href:'#experience',label:'Experience'}];
+import rawProfile from '../data/profile.json';
+import rawWork from '../data/work.json';
+import rawExpertise from '../data/expertise.json';
+import rawExperience from '../data/experience.json';
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { normalizeContent, safeLink } from '../lib/content.mjs';
+const mediaExists = (path: string) => { try { return statSync(resolve(process.cwd(),'public','.'+path)).isFile(); } catch { return false; } };
+const {profile,work,expertise,experience,visible} = normalizeContent(rawProfile,rawWork,rawExpertise,rawExperience,mediaExists);
+const nav = [{href:'#about',label:'About',show:visible.about},{href:'#work',label:'Work',show:visible.work},{href:'#expertise',label:'Expertise',show:visible.expertise},{href:'#experience',label:'Experience',show:visible.experience}].filter(item=>item.show);
+const firstSection = visible.metrics ? '#highlights' : nav[0]?.href || (visible.contact ? '#contact' : '');
 const num = (i: number) => String(i+1).padStart(2,'0');
-const safeLink = (value: string) => /^https?:\/\//i.test(value || '') || /^\/(?!\/)/.test(value || '') ? value : undefined;
-const schema = { '@context':'https://schema.org','@type':'Person',name:profile.name,jobTitle:profile.role,description:profile.seoDescription,sameAs:[profile.linkedin].filter(Boolean),alumniOf:{'@type':'CollegeOrUniversity',name:'University of Alabama'} };
+const schema = { '@context':'https://schema.org','@type':'Person',name:profile.name,jobTitle:profile.role,description:profile.seoDescription,sameAs:[profile.linkedin].filter(Boolean),...(experience.education.some(e=>e.school) ? {alumniOf:experience.education.filter(e=>e.school).map(e=>({'@type':'CollegeOrUniversity',name:e.school}))} : {}) };
 ---
-<Base title={profile.name + ' | ' + profile.role} description={profile.seoDescription}>
+<Base title={[profile.name,profile.role].filter(Boolean).join(' | ')} description={profile.seoDescription}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
 <header class="site-header" id="top">
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <div class="shell nav-inner">
     <a class="brand" href="#top" aria-label={profile.name + ', home'}><span class="monogram">J<span>.</span></span><span>Jennifer<br/>Jeffcoat</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu <span aria-hidden="true">+</span></button>
-    <nav id="navigation" aria-label="Main navigation">{nav.map(item=><a href={item.href}>{item.label}</a>)}<a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a></nav>
+    <nav id="navigation" aria-label="Main navigation">{nav.map(item=><a href={item.href}>{item.label}</a>)}{visible.contact && <a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>}</nav>
   </div>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="shell hero-masthead">
-      <p class="eyebrow hero-item"><span class="dot"></span>{profile.eyebrow}</p>
+      {profile.eyebrow && <p class="eyebrow hero-item"><span class="dot"></span>{profile.eyebrow}</p>}
       <span class="issue-label hero-item">A professional portfolio <span> / </span> 01</span>
     </div>
     <div class="shell hero-title-wrap">
-      <h1 id="hero-title"><span class="title-line"><span>{profile.headline}</span></span><span class="title-line accent-line"><em>{profile.headlineAccent}</em></span></h1>
+      <h1 id="hero-title"><span class="title-line"><span>{profile.headline}</span></span>{profile.headlineAccent && <span class="title-line accent-line"><em>{profile.headlineAccent}</em></span>}</h1>
       <span class="hero-asterisk" aria-hidden="true">✳</span>
     </div>
     <div class="shell hero-grid">
       <div class="hero-copy">
-        <p class="hero-role hero-item">{profile.name} <span> / </span> {profile.role}</p>
-        <p class="hero-intro hero-item">{profile.intro}</p>
-        <div class="actions hero-item"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">Get to know me <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-role hero-item">{profile.name}{profile.role && <><span> / </span>{profile.role}</>}</p>
+        {profile.intro && <p class="hero-intro hero-item">{profile.intro}</p>}
+        {(visible.work || visible.about || visible.contact) && <div class="actions hero-item">{visible.work && <a class="button primary" href="#work">Explore my work ↗</a>}{visible.about && <a class="text-link" href="#about">Get to know me ↓</a>}{!visible.work && !visible.about && visible.contact && <a class="button primary" href="#contact">Let’s connect ↗</a>}</div>}
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="cover-frame">
@@ -48,21 +53,21 @@ const schema = { '@context':'https://schema.org','@type':'Person',name:profile.n
         </div>
       </div>
     </div>
-    <div class="shell hero-bottom"><span>Based in {profile.location}</span><a href="#highlights" class="scroll-cue">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+    {(profile.location || firstSection) && <div class="shell hero-bottom">{profile.location && <span>Based in {profile.location}</span>}{firstSection && <a href={firstSection} class="scroll-cue">Scroll to explore <span aria-hidden="true">↓</span></a>}</div>}
   </section>
-  <section class="metrics-band" id="highlights" aria-label="Career highlights"><div class="shell metrics"><div class="metrics-heading"><span class="eyebrow">The impact / In numbers</span><span aria-hidden="true">✳</span></div>{profile.metrics.map(m=><div class="metric reveal"><strong data-metric={m.value}>{m.value}</strong><span>{m.label}</span></div>)}</div></section>
+  {visible.metrics && <section class="metrics-band" id="highlights" aria-label="Career highlights"><div class="shell metrics"><div class="metrics-heading"><span class="eyebrow">The impact / In numbers</span><span aria-hidden="true">✳</span></div>{profile.metrics.map(m=><div class="metric reveal"><strong data-metric={m.value}>{m.value}</strong><span>{m.label}</span></div>)}</div></section>}
   <div class="editorial-ribbon" aria-hidden="true"><div class="ribbon-track">{Array.from({length:4},()=> <span>Strategy <b>✳</b> Storytelling <b>✳</b> Leadership <b>✳</b> </span>)}</div></div>
-  <section id="about" class="section shell about-grid">
+  {visible.about && <section id="about" class="section shell about-grid">
     <div class="about-visual reveal" data-art>
       {profile.portrait ? <img src={profile.portrait} alt={profile.portraitAlt} width="600" height="680" loading="lazy" decoding="async" /> : <div class="editorial-art" aria-hidden="true"><span class="art-index">J / J</span><div class="art-circle"></div><span class="art-word">words<br/><em>with</em><br/>purpose.</span><span class="art-footer">THE ART OF COMMUNICATION</span></div>}
     </div>
-    <div class="about-copy reveal"><p class="eyebrow"><span class="dot"></span>01 / The short version</p><h2>{profile.aboutHeading}</h2><p>{profile.aboutText}</p><p>{profile.aboutText2}</p><a class="text-link" href="#experience">Explore my career journey <span aria-hidden="true">↗</span></a></div>
-  </section>
-  <section class="work-section section" id="work"><div class="shell"><div class="section-heading reveal"><div><p class="eyebrow"><span class="dot"></span>02 / Selected initiatives</p><h2>{work.heading}</h2></div><p>{work.intro}</p></div><div class="work-grid">{work.items.map((item,i)=><article class="work-card reveal"><div class="work-number" aria-hidden="true">{num(i)}<span> / FIELD NOTE</span></div><div class:list={['work-art','art-' + i%4]}>{item.image ? <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" width="640" height="360"/> : <div class="work-pattern" aria-hidden="true"><span>✳</span><i></i><b></b><small>{num(i)} / SELECTED INITIATIVE</small></div>}</div><div class="work-body"><p class="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p><div class="work-foot"><span>{item.impact}</span>{safeLink(item.link) && <a class="text-link" href={safeLink(item.link)}>{item.linkLabel || 'View project'} ↗</a>}</div></div></article>)}</div></div></section>
-  <section id="expertise" class="section shell expertise-grid"><div class="reveal"><p class="eyebrow"><span class="dot"></span>03 / What I bring</p><h2>{expertise.heading}</h2><p class="section-note">A multidisciplinary approach to content, teams and digital experiences.</p></div><div class="expertise-list">{expertise.items.map((item,i)=><article class="expertise-row reveal"><span class="index">{num(i)}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div><div class="tools reveal"><p class="eyebrow">Tools & platforms</p><div class="chips">{expertise.tools.map(tool=><span>{tool}</span>)}</div></div></section>
-  <section id="experience" class="section career-section"><div class="shell career-grid"><div class="career-intro reveal"><p class="eyebrow"><span class="dot"></span>04 / Experience</p><h2>{experience.heading}</h2>{profile.resume && <a class="button outline" href={safeLink(profile.resume)} target="_blank" rel="noopener">View résumé ↗</a>}<div class="education">{experience.education.map(e=><div><p class="eyebrow">Education / {e.date}</p><h3>{e.school}</h3><p>{e.degree}</p></div>)}</div></div><div class="timeline"><span class="timeline-progress" aria-hidden="true"></span>{experience.items.map(item=><article class="timeline-item reveal"><p class="eyebrow">{item.dates}</p><h3>{item.role}</h3><p class="company">{item.company}</p><p>{item.description}</p></article>)}</div></div></section>
-  {experience.recommendations.length>0 && <section class="section shell" id="recommendations"><p class="eyebrow">05 / Kind words</p><h2>From the people I work with.</h2><div class="quote-grid">{experience.recommendations.map((item: {quote:string;name:string;role:string})=><figure class="quote reveal"><blockquote>{item.quote}</blockquote><figcaption>{item.name} · {item.role}</figcaption></figure>)}</div></section>}
-  <section id="contact" class="contact section"><div class="shell contact-inner reveal"><span class="contact-mark" aria-hidden="true">✳</span><p class="eyebrow"><span class="dot"></span>Start a conversation</p><h2>{profile.contactHeading}</h2><p>{profile.contactText}</p><div class="actions">{profile.email && <a class="button primary" href={'mailto:' + profile.email}>Email me ↗</a>}{safeLink(profile.linkedin) && <a class="button primary" href={safeLink(profile.linkedin)} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>}{profile.resume && <a class="text-link light" href={safeLink(profile.resume)}>View résumé ↗</a>}</div></div></section>
+    <div class="about-copy reveal"><p class="eyebrow"><span class="dot"></span>01 / The short version</p><h2>{profile.aboutHeading}</h2>{profile.aboutText && <p>{profile.aboutText}</p>}{profile.aboutText2 && <p>{profile.aboutText2}</p>}{visible.experience && <a class="text-link" href="#experience">Explore my career journey ↗</a>}</div>
+  </section>}
+  {visible.work && <section class="work-section section" id="work"><div class="shell"><div class="section-heading reveal"><div><p class="eyebrow"><span class="dot"></span>02 / Selected initiatives</p><h2>{work.heading}</h2></div>{work.intro && <p>{work.intro}</p>}</div><div class="work-grid">{work.items.map((item,i)=><article class="work-card reveal"><div class="work-number" aria-hidden="true">{num(i)}<span> / FIELD NOTE</span></div><div class:list={['work-art','art-' + i%4]}>{item.image ? <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" width="640" height="360"/> : <div class="work-pattern" aria-hidden="true"><span>✳</span><i></i><b></b><small>{num(i)} / SELECTED INITIATIVE</small></div>}</div><div class="work-body">{item.category && <p class="eyebrow">{item.category}</p>}<h3>{item.title}</h3>{item.summary && <p>{item.summary}</p>}{(item.impact || item.link) && <div class="work-foot">{item.impact && <span>{item.impact}</span>}{item.link && <a class="text-link" href={item.link}>{item.linkLabel || 'View project'} ↗</a>}</div>}</div></article>)}</div></div></section>}
+  {visible.expertise && <section id="expertise" class="section shell expertise-grid"><div class="reveal"><p class="eyebrow"><span class="dot"></span>03 / What I bring</p><h2>{expertise.heading}</h2><p class="section-note">A multidisciplinary approach to content, teams and digital experiences.</p></div>{expertise.items.length>0 && <div class="expertise-list">{expertise.items.map((item,i)=><article class="expertise-row reveal"><span class="index">{num(i)}</span><div><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div></article>)}</div>}{expertise.tools.length>0 && <div class="tools reveal"><p class="eyebrow">Tools & platforms</p><div class="chips">{expertise.tools.map(tool=><span>{tool}</span>)}</div></div>}</section>}
+  {visible.experience && <section id="experience" class="section career-section"><div class:list={["shell career-grid",{"career-single":experience.items.length===0}]}><div class="career-intro reveal"><p class="eyebrow"><span class="dot"></span>04 / Experience</p><h2>{experience.heading}</h2>{profile.resume && <a class="button outline" href={profile.resume} target="_blank" rel="noopener">View résumé ↗</a>}{experience.education.length>0 && <div class="education">{experience.education.map(e=><div><p class="eyebrow">Education{e.date && " / "+e.date}</p>{e.school && <h3>{e.school}</h3>}{e.degree && <p>{e.degree}</p>}</div>)}</div>}</div>{experience.items.length>0 && <div class="timeline"><span class="timeline-progress" aria-hidden="true"></span>{experience.items.map(item=><article class="timeline-item reveal">{item.dates && <p class="eyebrow">{item.dates}</p>}<h3>{item.role || item.company}</h3>{item.role && item.company && <p class="company">{item.company}</p>}{item.description && <p>{item.description}</p>}</article>)}</div>}</div></section>}
+  {experience.recommendations.length>0 && <section class="section shell" id="recommendations"><p class="eyebrow">05 / Kind words</p><h2>From the people I work with.</h2><div class="quote-grid">{experience.recommendations.map((item: {quote:string;name:string;role:string})=><figure class="quote reveal"><blockquote>{item.quote}</blockquote><figcaption>{item.name}{item.role && " · "+item.role}</figcaption></figure>)}</div></section>}
+  {visible.contact && <section id="contact" class="contact section"><div class="shell contact-inner reveal"><span class="contact-mark" aria-hidden="true">✳</span><p class="eyebrow"><span class="dot"></span>Start a conversation</p><h2>{profile.contactHeading}</h2>{profile.contactText && <p>{profile.contactText}</p>}{(profile.email || profile.linkedin || profile.resume) && <div class="actions">{profile.email && <a class="button primary" href={'mailto:' + profile.email}>Email me ↗</a>}{safeLink(profile.linkedin) && <a class="button primary" href={safeLink(profile.linkedin)} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>}{profile.resume && <a class="text-link light" href={profile.resume}>View résumé ↗</a>}</div>}</div></section>}
 </main>
 <footer><div class="shell footer-inner"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">Back to top ↑</a></div></footer>
 </Base>

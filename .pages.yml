@@ -10,6 +10,7 @@ content:
   - name: name
     label: Name
     type: string
+    required: true
   - name: role
     label: Role
     type: string
@@ -40,12 +41,16 @@ content:
   - name: portrait
     label: Portrait
     type: image
+    description: Optional. Removing the image restores the decorative artwork.
   - name: portraitAlt
     label: Portrait alt text
     type: string
   - name: resume
-    label: Resume
+    label: Resume PDF
     type: file
+    description: Optional. Removing the PDF hides the resume links.
+    options:
+      extensions: [pdf]
   - name: linkedin
     label: Linkedin
     type: string
@@ -63,15 +68,18 @@ content:
     type: text
   - name: metrics
     label: Career highlights
+    description: Add or remove metrics. Empty entries are ignored and the section hides when empty.
     type: object
     list: true
     fields:
     - name: value
       label: Value
       type: string
+      required: true
     - name: label
       label: Label
       type: string
+      required: true
 - name: work
   label: Selected work
   type: file
@@ -91,6 +99,7 @@ content:
     - name: title
       label: Title
       type: string
+      required: true
     - name: category
       label: Category
       type: string
@@ -128,6 +137,7 @@ content:
     - name: title
       label: Title
       type: string
+      required: true
     - name: description
       label: Description
       type: text
@@ -182,6 +192,7 @@ content:
     - name: quote
       label: Quote
       type: text
+      required: true
     - name: name
       label: Name
       type: string
