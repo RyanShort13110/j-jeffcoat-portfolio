@@ -1,0 +1,40 @@
+{
+  "heading": "Where strategy meets craft.",
+  "items": [
+    {
+      "title": "Content & narrative strategy",
+      "description": "Editorial planning, SEO copywriting, content architecture, audience journeys and brand messaging."
+    },
+    {
+      "title": "Team & editorial leadership",
+      "description": "Hiring, onboarding, mentoring, editorial standards, workflow documentation and quality assurance."
+    },
+    {
+      "title": "Digital experience & performance",
+      "description": "Website design, user intent alignment, campaign strategy, reporting and continuous optimization."
+    },
+    {
+      "title": "Responsible AI & operations",
+      "description": "AI guidelines, ethical usage practices, prompt systems and thoughtful editorial automation."
+    }
+  ],
+  "tools": [
+    "GA4",
+    "SEMrush",
+    "Google Search Console",
+    "Looker Studio",
+    "WordPress",
+    "Drupal",
+    "Salesforce",
+    "Asana",
+    "Basecamp",
+    "Adobe Creative Cloud",
+    "Canva",
+    "Slack",
+    "Microsoft Office Suite",
+    "ChatGPT",
+    "Claude",
+    "Cursor",
+    "Copilot"
+  ]
+}

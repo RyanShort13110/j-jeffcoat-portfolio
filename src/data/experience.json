@@ -1,0 +1,49 @@
+{
+  "heading": "A career built on curiosity.",
+  "items": [
+    {
+      "role": "Content Marketing Manager",
+      "company": "Bluetent",
+      "dates": "Apr 2024 – Nov 2026",
+      "description": "Led content teams, editorial operations and client strategies across multiple brands, while continuing hands-on content work and retaining 100% of clients."
+    },
+    {
+      "role": "Digital Marketing Specialist / Copywriter",
+      "company": "Bluetent",
+      "dates": "Mar 2023 – Apr 2024",
+      "description": "Developed conversion-focused SEO content, supported integrated campaigns and managed more than 100 billable client hours monthly."
+    },
+    {
+      "role": "Email Marketing Specialist",
+      "company": "4Patriots",
+      "dates": "Nov 2019 – Jan 2020",
+      "description": "Developed performance-driven email campaigns and oversaw strategy, subject line testing, copyediting and performance analysis."
+    },
+    {
+      "role": "Email Marketing Project Coordinator Level 2 / Copywriter",
+      "company": "Tegna Marketing Solutions",
+      "dates": "Jul 2016 – Oct 2019",
+      "description": "Managed a monthly book of business averaging 75–100+ campaigns, from onboarding and strategy through QA, deployment and reporting."
+    },
+    {
+      "role": "Career Services Specialist",
+      "company": "ITT Technical Institute",
+      "dates": "Oct 2015 – Jul 2016",
+      "description": "Mentored students and led professional development workshops, contributing to employment placement rates exceeding departmental goals."
+    },
+    {
+      "role": "Account Manager",
+      "company": "Brentwood Benson Music Publishing",
+      "dates": "Feb 2011 – Oct 2015",
+      "description": "Managed a territory spanning five states and one Canadian province, supporting customer relationships, targeted marketing and publishing collateral."
+    }
+  ],
+  "education": [
+    {
+      "school": "University of Alabama",
+      "degree": "Bachelor of Arts in English and Journalism",
+      "date": "December 2009"
+    }
+  ],
+  "recommendations": []
+}

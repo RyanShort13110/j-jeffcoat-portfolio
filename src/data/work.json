@@ -1,0 +1,46 @@
+{
+  "heading": "Strategy in action.",
+  "intro": "A selection of initiatives that bring editorial thinking, digital experience and operational leadership together.",
+  "items": [
+    {
+      "title": "Building a scalable content operation",
+      "category": "Editorial leadership",
+      "summary": "Consolidated editorial standards, QA processes and workflows across three brands while building and managing a team of four full-time writers, one editor and four freelancers.",
+      "impact": "Three brands · Nine team members",
+      "image": "",
+      "imageAlt": "",
+      "link": "",
+      "linkLabel": "View project"
+    },
+    {
+      "title": "Designing for the customer journey",
+      "category": "Content strategy & UX",
+      "summary": "Led content strategy and design for one of the agency’s largest accounts, valued at approximately $4 million. Partnered with cross-functional teams on site structure, navigation, content hierarchy and user journeys.",
+      "impact": "Content architecture · Cross-functional collaboration",
+      "image": "",
+      "imageAlt": "",
+      "link": "",
+      "linkLabel": "View project"
+    },
+    {
+      "title": "Making AI work for editorial teams",
+      "category": "Content operations & AI",
+      "summary": "Introduced AI-assisted editorial workflows and QA systems, including custom prompts and agents, to support editorial consistency and reduce workflow bottlenecks.",
+      "impact": "Editorial QA · Scalable workflows",
+      "image": "",
+      "imageAlt": "",
+      "link": "",
+      "linkLabel": "View project"
+    },
+    {
+      "title": "Connecting search intent to strategy",
+      "category": "SEO & digital marketing",
+      "summary": "Developed SEO content strategies for hospitality and vacation rental brands across blogs, websites and landing pages. Used GA4, SEMrush and Google Search Console to evaluate performance and identify optimization opportunities.",
+      "impact": "SEO strategy · Data-informed optimization",
+      "image": "",
+      "imageAlt": "",
+      "link": "",
+      "linkLabel": "View project"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+- name: profile
+  label: Profile & homepage
+  type: file
+  path: src/data/profile.json
+  fields:
+  - name: name
+    label: Name
+    type: string
+  - name: role
+    label: Role
+    type: string
+  - name: location
+    label: Location
+    type: string
+  - name: eyebrow
+    label: Eyebrow
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: headlineAccent
+    label: Headline accent
+    type: string
+  - name: intro
+    label: Intro
+    type: text
+  - name: aboutHeading
+    label: About heading
+    type: string
+  - name: aboutText
+    label: About text
+    type: text
+  - name: aboutText2
+    label: About text 2
+    type: text
+  - name: portrait
+    label: Portrait
+    type: image
+  - name: portraitAlt
+    label: Portrait alt text
+    type: string
+  - name: resume
+    label: Resume
+    type: file
+  - name: linkedin
+    label: Linkedin
+    type: string
+  - name: email
+    label: Email
+    type: string
+  - name: seoDescription
+    label: Seo description
+    type: text
+  - name: contactHeading
+    label: Contact heading
+    type: string
+  - name: contactText
+    label: Contact text
+    type: text
+  - name: metrics
+    label: Career highlights
+    type: object
+    list: true
+    fields:
+    - name: value
+      label: Value
+      type: string
+    - name: label
+      label: Label
+      type: string
+- name: work
+  label: Selected work
+  type: file
+  path: src/data/work.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: intro
+    label: Intro
+    type: text
+  - name: items
+    label: Selected initiatives
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: category
+      label: Category
+      type: string
+    - name: summary
+      label: Summary
+      type: text
+    - name: impact
+      label: Impact
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: imageAlt
+      label: Image alt text
+      type: string
+    - name: link
+      label: Link
+      type: string
+    - name: linkLabel
+      label: Link label
+      type: string
+- name: expertise
+  label: Expertise & tools
+  type: file
+  path: src/data/expertise.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Expertise areas
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: description
+      label: Description
+      type: text
+  - name: tools
+    label: Tools and platforms
+    type: string
+    list: true
+- name: experience
+  label: Experience & recommendations
+  type: file
+  path: src/data/experience.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: items
+    label: Career roles
+    type: object
+    list: true
+    fields:
+    - name: role
+      label: Role
+      type: string
+    - name: company
+      label: Company
+      type: string
+    - name: dates
+      label: Dates
+      type: string
+    - name: description
+      label: Description
+      type: text
+  - name: education
+    label: Education
+    type: object
+    list: true
+    fields:
+    - name: school
+      label: School
+      type: string
+    - name: degree
+      label: Degree
+      type: string
+    - name: date
+      label: Date
+      type: string
+  - name: recommendations
+    label: Approved recommendations
+    type: object
+    list: true
+    fields:
+    - name: quote
+      label: Quote
+      type: text
+    - name: name
+      label: Name
+      type: string
+    - name: role
+      label: Role
+      type: string
