@@ -26,8 +26,8 @@ Import the GitHub repository. `netlify.toml` configures Node 22, `npm run build`
 ## Before publishing
 
 - Review all draft copy and quantitative claims with Jennifer, particularly the agency account value and client-retention scope.
-- Confirm the LinkedIn URL and approved contact method. No private email, phone, original résumé or LinkedIn screenshot is bundled.
-- Add approved headshot, redacted public résumé, project assets and recommendation text.
+- Confirm the LinkedIn URL and approved contact method. The supplied résumé is published as-is, including the contact details it contains; confirm future replacements are intended for public download. No LinkedIn screenshot is bundled.
+- Review the headshot and résumé, and add approved project assets and recommendation text.
 - Review keyboard/mobile behavior, Pages CMS save/rebuild and production build.
 - The initial palette uses her written preferences; Pinterest links could not be inspected.
 - Fonts are loaded from Google Fonts with system fallbacks; self-host if preferred.

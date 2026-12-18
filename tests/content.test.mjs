@@ -20,3 +20,21 @@ test('uploaded paths with spaces are encoded, traversal rejected', () => {
   assert.equal(mediaPath('/uploads/r.pdf','pdf',()=>true),'/uploads/r.pdf');
   assert.equal(mediaPath('/uploads/%2e%2e/r.pdf','pdf',()=>true),'');
 });
+
+test('CMS portrait and resume resolve while their files exist and hide when deleted', () => {
+  const profile = {portrait:'/uploads/jennifer-jeffcoat-headshot.webp',resume:'/uploads/jennifer-jeffcoat-resume.pdf'};
+  const exists = path => Object.values(profile).includes(path);
+  const populated=normalizeContent(profile,{},{},{},exists);
+  assert.equal(populated.profile.portrait,profile.portrait);
+  assert.equal(populated.profile.resume,profile.resume);
+  assert.ok(populated.profile.portraitAlt);
+  assert.equal(populated.visible.about,true);
+  assert.equal(populated.visible.experience,true);
+  assert.equal(populated.visible.contact,true);
+  const removed=normalizeContent(profile,{},{},{},()=>false);
+  assert.equal(removed.profile.portrait,'');
+  assert.equal(removed.profile.resume,'');
+  assert.equal(removed.visible.about,false);
+  assert.equal(removed.visible.experience,false);
+  assert.equal(removed.visible.contact,false);
+});
